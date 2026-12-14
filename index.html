@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blank Label · 17.02.2027</title>
+<meta name="description" content="Blank Label, fashion archive. Opening 17 February 2027.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:#f5f5f7;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden}
+header{background:#fff;color:#111;position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 clamp(16px,2.2vw,32px)}
+.wm{font:800 20px/1 Archivo,Inter,sans-serif;letter-spacing:-.03em;color:#111;text-decoration:none}
+header a.ig{display:inline-flex;align-items:center;gap:8px;color:#111;text-decoration:none;font-size:14px;font-weight:500}
+header .soc{display:flex;gap:2px}@font-face{font-family:SI;src:url(data:font/woff2;base64,d09GMgABAAAAAAOYAAsAAAAABcwAAANNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA8CoUMhE8BNgIkAwoLCAAEIAWCCgcgG8IEUVQskgAfCeXGZWVLkjSKbdyF3/nwOd3LTzbm4rWZSHpNcZEK+GkKHMXDw9vu/d2/u2qTimmCTZCiSWJVZbnJ/u9UvWDsQmPSPf/CQUpsd9IYG6R4r4C1vpI0xWKoa3q1ggWr1rgm/Qvu1scql4MCaHHjgexpOULoXTX9nbDAAMDzKArA5PFYTg3IT2cA2B8DgGyIitDV1Arwu4IztR7Xv+f7YeY4oL3aIAdAIZ9Uhu6aoFGZY3gw6hkKmaXG82B5KNMUPy4NX72Fb6BmAPBNEKaGmiJ0TPUfEsfkBIXbbVjWdoujAoruhMpk4efSVVCyy14qtdvqpPw08d0wjgs5PayMOvvS7qh4p91Wqb3UWeW/7VX4Jcm9cJkqVJaqiDzzwvaIaIftFtaGdZD7bH4ecl54O+Q0p3V2jD1y4dyhbUcvanGXu1mRomCZRIWlYiXmhPJoIqlKJVMoWLlci1O+VI5x+z1WmyTnuqLiIPfZKl9nt9aektptfarFya+t68GWvBHtyLygLXPf566SZNc+/F/7dRvNmMMCetS/tMxvhBYYEZ8FbdqIFviPlJWO+AloRwff+eMBjkUqyXdem+ijpaWjNyGn4xPJi84DP2xJogHRmtFyMiSJtjMHu14kEsrBawbbnRx38UbnxRlsSDSRM0pgD3XubGiwfdrHwLrPx6yve/9XTiPdzHajd6XAM90jNdU93XNfU0r1cE99NX9f3dxWFCYTWlYa2lEWGlra0fuecPdM2yG7TMQcx7Vu/XGovik4s/Sw3z7r2uCPDku/WNb6FuisbCLdm9r7Fj0D84Sd52ei/Ars268tsT7lqutMAh+qemGcrfAOn+USVOCZbNdumGjNydxv6WaasToJxvU7o4+jGsBTPE8Ua7u4fGKOowAUuNyLT1Tpx3zT0GaOAzC7Ln5mB/Bz/GnmAfMFoIEAAAqYF8xUoNkFCOQTZHlsSI9Lcd1sLSYAD2GLlKJRqQn0fDihWCglhJ5emv5GMyBqrLDj6sxslMzTARwE8ovfL9KpxaAGvfrUaOdgnIM+LTp0a9fAV4s6XTr1cXDYr1eLWgNu13haMIp3kNku0qBJy7Wr8cWruS0K61/sMLdDnBKsOjtDmkbGOgA=) format("woff2");font-display:block}.si{font-family:SI;font-style:normal;font-size:19px;line-height:1}
+header a.ig{width:40px;height:40px;justify-content:center;border-radius:50%;margin-right:-8px}header a.ig:hover{background:#f0f0f0}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,4vh,40px) clamp(20px,5vw,48px) clamp(28px,6vh,56px);gap:clamp(18px,3vh,32px)}
+.stage{position:relative;width:min(92vw,760px);height:min(56vh,480px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{position:absolute;left:50%;top:50%;width:min(70%,420px);translate:-50% -50%;animation:spin 9s linear infinite;display:none}
+.stage.nogl .fb{display:block}
+.hint{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:#86868b;pointer-events:none;transition:opacity .4s}
+.stage.used .hint,.stage.nogl .hint{opacity:0}.stage.nogl canvas{display:none}
+@keyframes spin{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(360deg)}}
+.meta{width:min(92vw,560px);text-align:center}
+.kick{font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#a1a1a6}
+.load{margin-top:26px;display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#a1a1a6;letter-spacing:.04em}
+.pct{font:600 clamp(28px,4vw,40px)/1 Archivo,Inter,sans-serif;letter-spacing:-.03em;color:#f5f5f7;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f5f5f7;border-radius:3px;transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.ends{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:#6e6e73;font-variant-numeric:tabular-nums}
+.days{color:#a1a1a6;letter-spacing:.04em}
+footer{display:grid;justify-items:center;gap:8px;text-align:center;font-size:11px;color:#56565b;padding:0 20px calc(18px + env(safe-area-inset-bottom))}
+footer .mail{font-size:13px;color:#a1a1a6;text-decoration:none;letter-spacing:.02em}footer .mail:hover{color:#f5f5f7;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}.stage .fb{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="wm" href="./">Blank Label</a><nav class="soc"><a class="ig" href="https://www.instagram.com/blanklabelll/" target="_blank" rel="noopener" aria-label="Instagram @blanklabelll"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="ig" href="https://www.vinted.it/member/3227432059" target="_blank" rel="noopener" aria-label="Blank Label on Vinted"><i class="si" aria-hidden="true">&#xf6ac;</i></a></nav></div></header>
+<main>
+  <div class="stage" id="stage" role="img" aria-label="Blank Label white label rotating in 3D">
+    <canvas id="cv"></canvas>
+    <img class="fb" src="label.png" alt="">
+    <span class="hint" id="hint"><svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 1 1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to rotate</span>
+  </div>
+  <div class="meta">
+    <p class="kick">Fashion archive</p>
+    <div class="load" aria-live="polite">
+      <div class="row"><span>Opening</span><span class="pct" id="pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Site loading" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="fill"></i></div>
+      <div class="ends"><span>01.12</span><span id="days" class="days"></span><span>17.02</span></div>
+    </div>
+  </div>
+</main>
+<footer><a class="mail" href="mailto:blanklabelll@gmail.com">blanklabelll@gmail.com</a><span>© Blank Label</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- barra: sale ogni giorno, 100% il 17/02/2027 ---------- */
+const START=Date.UTC(2026,11,1),LAUNCH=Date.UTC(2027,1,17); // 1 dic 2026 -> 17 feb 2027
+function romeDay(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return Date.UTC(p[0],p[1]-1,p[2])}
+function update(){
+ const today=romeDay(),total=(LAUNCH-START)/864e5,done=Math.max(0,Math.min(total,(today-START)/864e5));
+ const pct=Math.round(done/total*100),left=Math.round((LAUNCH-today)/864e5);
+ const bar=document.getElementById('bar');bar.setAttribute('aria-valuenow',pct);
+ document.getElementById('fill').style.width=pct+'%';
+ document.getElementById('days').textContent=left>1?`${left} days to go`:left===1?'1 day to go':'We are open';
+ const el=document.getElementById('pct'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),from=+el.dataset.v||0;el.dataset.v=pct;
+ (function step(t){const k=reduce?1:Math.min(1,(t-t0)/2200),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(pct-from)*e)+'%';if(k<1)requestAnimationFrame(step)})(t0);
+}
+requestAnimationFrame(update);
+setInterval(update,60*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+
+/* ---------- etichetta 3D che gira (come in Chi siamo) ---------- */
+(function(){
+ const box=document.getElementById('stage'),cv=document.getElementById('cv'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!window.THREE){box.classList.add('nogl');return}
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!R.getContext())throw 0}catch(e){box.classList.add('nogl');return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x9a9a9a,.75));
+ const k=new THREE.DirectionalLight(0xffffff,.65);k.position.set(2.5,3,3);scene.add(k);
+ const f=new THREE.DirectionalLight(0xffffff,.35);f.position.set(-3,-1,-3);scene.add(f);
+ const W=2.1,H=W*565/1024,g=new THREE.PlaneGeometry(W,H,48,24),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,-.09*x*x+.015*Math.sin(y*6+x*2))}
+ g.computeVertexNormals();
+ const t=new THREE.TextureLoader().load('label.webp');t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,alphaTest:.3,side:THREE.DoubleSide,roughness:.85,metalness:0}));
+ m.rotation.set(.28,-.55,-.06);scene.add(m);
+ // riflesso morbido sotto l'etichetta (su nero l'ombra è un alone chiaro)
+ const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d'),gr=sx.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(.4,'rgba(255,255,255,.07)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+ const sm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false});
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(W*1.15,W*.42),sm);sh.rotation.x=-Math.PI/2;sh.position.y=-H*.78;scene.add(sh);
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0,(w<600?5.2:5.6)/Math.min(1,w/h));cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(box);size();
+ let drag=false,lx=0,ly=0,vx=0,vy=.012,axis=0;const AUTO=.012;
+ box.addEventListener('pointerdown',e=>{drag=true;axis=e.pointerType==='mouse'?1:0;lx=e.clientX;ly=e.clientY});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;
+  if(!axis){if(Math.abs(dx)+Math.abs(dy)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=false;return}axis=1}
+  box.classList.add('drag','used');vy=dx*.012;vx=dy*.008;lx=e.clientX;ly=e.clientY;m.rotation.y+=vy;m.rotation.x=Math.max(-1,Math.min(1,m.rotation.x+vx))});
+ const up=()=>{drag=false;box.classList.remove('drag')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ (function loop(){requestAnimationFrame(loop);if(document.hidden)return;
+  if(!drag){vy*=.95;vx*=.9;vy+=((reduce?0:AUTO)-vy)*.03;m.rotation.y+=vy;m.rotation.x+=(.28-m.rotation.x)*.02+vx}
+  const tt=performance.now()/1000,bob=reduce?0:Math.sin(tt*1.1)*.05;m.position.y=.06+bob;
+  const c=Math.abs(Math.cos(m.rotation.y));sh.scale.set(.42+.58*c,1,.7+.3*c);sm.opacity=.9-bob*3;
+  R.render(scene,cam)})();
+})();
+</script>
+</body>
+</html>
